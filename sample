@@ -1,0 +1,178 @@
+import React, { useState } from "react";
+
+// Simple single-file React component for an AI-powered college info viewer.
+// Uses local JSON data (replace with API calls in production).
+
+const colleges = [
+  {
+    id: "iitb",
+    name: "IIT Bombay",
+    rating: 4.7,
+    image: "https://upload.wikimedia.org/wikipedia/commons/7/73/IIT_Bombay_-_Aerial_View.jpg",
+    overview:
+      "The Indian Institute of Technology Bombay (IITB) is a premier engineering and research institute located in Powai, Mumbai. Campus life includes strong student clubs, fests, and extensive research centres.",
+    hostel: {
+      boys: "Multiple hostels (around 16-17). Each hostel has its own mess, common rooms, laundry and recreational facilities.",
+      girls: "Separate girls' hostels and shared facilities; mess and common areas available.",
+    },
+    placements: {
+      summary:
+        "Robust placement season with top-tier companies visiting every year; centralized placement cell and active internship drives.",
+      recentHighlights: "Large number of PPOs and diverse recruiter list (engineering & research roles).",
+    },
+    uniform: "No strict uniform for students; however hostel dress/grooming rules apply.",
+    sources: [
+      // keep sources here for maintainers; UI will not show raw URLs.
+      "IIT Bombay hostels & facilities - iitb pages",
+    ],
+  },
+  {
+    id: "iitm",
+    name: "IIT Madras",
+    rating: 4.6,
+    image: "https://upload.wikimedia.org/wikipedia/commons/9/98/IIT_Madras_Campus.jpg",
+    overview:
+      "IIT Madras is a well-known residential campus with significant green cover and student activity. The institute emphasizes academic research and strong placements.",
+    hostel: {
+      boys: "Multiple boys' hostels with mess, sports and communal facilities.",
+      girls: "Dedicated girls' hostels; common areas and mess facilities available.",
+    },
+    placements: {
+      summary: "Strong industry connections and active placement cell; both startups and large corporates recruit.",
+    },
+    uniform: "No campus-wide uniform; hostels may have rules.",
+  },
+  {
+    id: "iitd",
+    name: "IIT Delhi",
+    rating: 4.6,
+    image: "https://upload.wikimedia.org/wikipedia/commons/2/29/IIT_Delhi_Logo_and_Campus.jpg",
+    overview: "IIT Delhi offers strong academics and is located in Hauz Khas, New Delhi. It's a residential campus with regulated hostel allocation.",
+    hostel: {
+      boys: "Halls of residence for boys; many hostels are non-AC for UG students; common areas may be AC.",
+      girls: "Dedicated girls' hostels with their own warden and rules.",
+    },
+    placements: { summary: "High placement numbers and strong recruiter presence." },
+    uniform: "No standard uniform; hostel/dress rules in place.",
+  },
+  {
+    id: "nitt",
+    name: "NIT Trichy",
+    rating: 4.2,
+    image: "https://www.nitt.edu/assets/images/header/logo_nitt.png",
+    overview:
+      "NIT Trichy (National Institute of Technology, Tiruchirappalli) is a top NIT with a large residential campus and strong placement stats for core engineering roles.",
+    hostel: {
+      boys: "Around 22 boys' hostels with mess and facilities.",
+      girls: "Multiple girls' hostels (Opal/Agate/etc.) with separate amenities.",
+    },
+    placements: { summary: "Well-structured placement cell and consistent recruiter turnout." },
+    uniform: "No uniform; institute regulations apply.",
+  },
+  {
+    id: "bitsp",
+    name: "BITS Pilani",
+    rating: 4.3,
+    image: "https://www.bits-pilani.ac.in/Uploads/slider/slider_img_4.jpg",
+    overview:
+      "BITS Pilani is a fully residential institute; hostels are well-equipped and the campus encourages entrepreneurship and placements across sectors.",
+    hostel: {
+      boys: "Multiple boys' hostels; furnished rooms, internet and mess facilities.",
+      girls: "Separate girls' hostels in a girls' complex with similar amenities.",
+    },
+    placements: { summary: "Popular with recruiters, diverse roles across product, consulting and core firms." },
+    uniform: "No campus-wide uniform; dress codes for hostels/event-specific uniforms may exist.",
+  },
+  {
+    id: "rvce",
+    name: "RV College of Engineering (RVCE)",
+    rating: 4.1,
+    image: "https://rvce.edu.in/wp-content/uploads/2020/03/rvce-main-building.jpg",
+    overview:
+      "RVCE is a top private engineering college in Bengaluru with strong industry ties, active placements and campus facilities.",
+    hostel: {
+      boys: "On-campus hostel options with Wi-Fi, sports and gym facilities.",
+      girls: "Girls' hostels with shared rooms and mess services; strict hostel rules including dress-code in some cases.",
+    },
+    placements: { summary: "Good placement record regionally with a mix of core & IT recruiters." },
+    uniform: "Some departments/events may have uniform rules; hostels may enforce a dress code.",
+  },
+];
+
+export default function CollegeChatbot() {
+  const [selected, setSelected] = useState(null);
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-6 font-sans">
+      <header className="max-w-6xl mx-auto mb-6">
+        <h1 className="text-3xl font-bold">College Finder — Engineering</h1>
+        <p className="text-gray-600 mt-1">Click View to see real-world details (hostel, placements, uniform, reviews).</p>
+      </header>
+
+      <main className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {colleges.map((c) => (
+          <article key={c.id} className="bg-white p-4 rounded-2xl shadow">
+            <div className="h-40 w-full rounded-lg overflow-hidden mb-3 bg-gray-200">
+              <img src={c.image} alt={c.name} className="w-full h-full object-cover" />
+            </div>
+            <h2 className="text-xl font-semibold">{c.name}</h2>
+            <div className="flex items-center justify-between mt-2">
+              <div className="text-gray-700">Rating: <strong>{c.rating}</strong></div>
+              <button
+                onClick={() => setSelected(c)}
+                className="px-3 py-1 rounded-lg bg-blue-600 text-white text-sm"
+              >
+                View
+              </button>
+            </div>
+          </article>
+        ))}
+      </main>
+
+      {/* Modal */}
+      {selected && (
+        <div className="fixed inset-0 flex items-center justify-center bg-black/40 p-4">
+          <div className="bg-white max-w-3xl w-full rounded-xl p-6 relative">
+            <button
+              onClick={() => setSelected(null)}
+              className="absolute top-4 right-4 text-gray-500"
+            >
+              Close
+            </button>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="col-span-1">
+                <img src={selected.image} alt={selected.name} className="w-full rounded-lg h-48 object-cover" />
+              </div>
+              <div className="col-span-2">
+                <h3 className="text-2xl font-bold">{selected.name}</h3>
+                <p className="text-sm text-gray-600 mt-1">Rating: {selected.rating}</p>
+                <p className="mt-3 text-gray-800">{selected.overview}</p>
+
+                <section className="mt-4">
+                  <h4 className="font-semibold">Hostel (Boys)</h4>
+                  <p className="text-gray-700">{selected.hostel.boys}</p>
+                  <h4 className="font-semibold mt-3">Hostel (Girls)</h4>
+                  <p className="text-gray-700">{selected.hostel.girls}</p>
+                </section>
+
+                <section className="mt-4">
+                  <h4 className="font-semibold">Placements</h4>
+                  <p className="text-gray-700">{selected.placements.summary}</p>
+                </section>
+
+                <section className="mt-4">
+                  <h4 className="font-semibold">Uniform / Dress Code</h4>
+                  <p className="text-gray-700">{selected.uniform}</p>
+                </section>
+
+                <div className="mt-4 text-sm text-gray-500">
+                  <em>Source: official college pages & placement/hostel sections. Replace with live API for up-to-date info.</em>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
